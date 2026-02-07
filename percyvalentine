@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Be My Valentine?</title>
+<style>
+  body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: linear-gradient(180deg, #ffdde1, #ffd1dc);
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* floating hearts that go all the way up */
+  .heart {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: #ff6b81;
+    transform: rotate(45deg);
+    opacity: 0.7;
+    animation: floatUp linear infinite;
+  }
+  .heart::before,
+  .heart::after {
+    content: "";
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: #ff6b81;
+    border-radius: 50%;
+  }
+  .heart::before { left: -10px; }
+  .heart::after { top: -10px; }
+
+  @keyframes floatUp {
+    0%   { transform: translateY(100vh) rotate(45deg); opacity: 0.7; }
+    80%  { opacity: 0.5; }
+    100% { transform: translateY(-20vh) rotate(45deg); opacity: 0; }
+  }
+
+  .card {
+    background: white;
+    padding: 40px 50px;
+    border-radius: 24px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    text-align: center;
+    z-index: 2;
+  }
+
+  h1 { color: #d6336c; margin-bottom: 24px; }
+
+  .buttons { margin-top: 20px; }
+
+  button {
+    border: none;
+    border-radius: 999px;
+    padding: 12px 26px;
+    font-size: 16px;
+    cursor: pointer;
+    margin: 0 10px;
+    transition: transform 0.2s ease;
+  }
+
+  #yesBtn, #yes2, #yes3 {
+    background: #ff6b81;
+    color: white;
+  }
+
+  #noBtn {
+    background: #e9ecef;
+    color: #495057;
+    position: relative;
+  }
+
+  .screen {
+    display: none;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0; left: 0;
+    background: rgba(255,255,255,0.95);
+    z-index: 3;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .screen img {
+    width: 320px;
+    margin-top: 20px;
+  }
+</style>
+</head>
+<body>
+
+<script>
+  // create floating hearts
+  for (let i = 0; i < 30; i++) {
+    const h = document.createElement('div');
+    h.className = 'heart';
+    h.style.left = Math.random() * 100 + 'vw';
+    h.style.animationDuration = (4 + Math.random() * 4) + 's';
+    h.style.transform = 'scale(' + (0.5 + Math.random()) + ') rotate(45deg)';
+    document.body.appendChild(h);
+  }
+</script>
+
+<div class="card" id="q1">
+  <h1>Priscilla, will you be my Valentine? 💖</h1>
+  <div class="buttons">
+    <button id="yesBtn">Yes</button>
+    <button id="noBtn">No</button>
+  </div>
+</div>
+
+<div class="screen" id="q2">
+  <h1>Really? 🥺</h1>
+  <button id="yes2">Yes</button>
+</div>
+
+<div class="screen" id="q3">
+  <h1>Really really!? 🥹</h1>
+  <button id="yes3">YES!</button>
+</div>
+
+<div class="screen" id="final">
+  <h1>YAY!!! 🎉💞</h1>
+  <h2>I knew you loved me! hahaha! 😄</h2>
+  <img src="https://media.giphy.com/media/l3vR85PnGsBwu1PFK/giphy.gif" alt="dancing gif" />
+</div>
+
+<script>
+  const noBtn = document.getElementById('noBtn');
+  const yesBtn = document.getElementById('yesBtn');
+  const yes2 = document.getElementById('yes2');
+  const yes3 = document.getElementById('yes3');
+
+  const q1 = document.getElementById('q1');
+  const q2 = document.getElementById('q2');
+  const q3 = document.getElementById('q3');
+  const final = document.getElementById('final');
+
+  // make "No" run away from the cursor
+  noBtn.addEventListener('mouseover', () => {
+    const x = (Math.random() * 240) - 120;
+    const y = (Math.random() * 240) - 120;
+    noBtn.style.transform = `translate(${x}px, ${y}px)`;
+  });
+
+  // question flow
+  yesBtn.addEventListener('click', () => {
+    q1.style.display = 'none';
+    q2.style.display = 'flex';
+  });
+
+  yes2.addEventListener('click', () => {
+    q2.style.display = 'none';
+    q3.style.display = 'flex';
+  });
+
+  yes3.addEventListener('click', () => {
+    q3.style.display = 'none';
+    final.style.display = 'flex';
+  });
+</script>
+
+</body>
+</html>
